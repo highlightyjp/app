@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'apps/uranai/**'
+      - 'takalux/**'
       - '.github/workflows/pages-uranai.yml'
   workflow_dispatch:
 
@@ -22,10 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stage site (index.html only; tests are not published)
+      - name: Stage site (uranai index at root; takalux pages under /takalux/)
         run: |
           mkdir -p _site
           cp apps/uranai/index.html _site/index.html
+          mkdir -p _site/takalux
+          cp -r takalux/. _site/takalux/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
