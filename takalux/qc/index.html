@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI生成CG集の崩れ点検 ― 箇所と根拠を台帳で返します｜takalux</title>
+<meta name="description" content="AI生成CG集の公開前に、作り手とは別の目で崩れと規約リスクを確認し、箇所と根拠を台帳で返す点検サービスです。形の崩れのみ100枚まで3,000円、規約リスクの層つき100枚まで5,000円（税込）。">
+<style>
+  :root{
+    --ink:#1a2332;
+    --ink-sub:#3d4a5f;
+    --line:#c9d2de;
+    --paper:#ffffff;
+    --paper-alt:#f2f5f8;
+    --accent:#1f5fa8;
+    --accent-ink:#ffffff;
+    --glass-bg:rgba(255,255,255,.72);
+    --glass-line:rgba(26,35,50,.18);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:linear-gradient(160deg,#dfe9f2 0%,#eef2f0 55%,#e8e4da 100%);
+    background-attachment:fixed;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  .site-header{
+    position:sticky;top:0;z-index:10;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    backdrop-filter:blur(14px) saturate(1.3);
+    border-bottom:1px solid var(--glass-line);
+  }
+  .site-header .inner{
+    max-width:880px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .brand{font-weight:700;font-size:1.15rem;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+  .brand small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-sub);letter-spacing:.02em}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{
+    display:inline-block;padding:6px 12px;border-radius:999px;
+    color:var(--ink);text-decoration:none;font-size:.9rem;
+    border:1px solid transparent;
+  }
+  nav.main a:hover{border-color:var(--glass-line);background:rgba(255,255,255,.6);text-decoration:underline}
+
+  main{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+  section.card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 28px 24px;
+    margin-bottom:22px;
+  }
+  section.card.alt{background:var(--paper-alt)}
+  h1{font-size:1.65rem;line-height:1.45;margin:0 0 12px}
+  h2{font-size:1.2rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  h2 .no{font-size:.85rem;color:var(--accent);margin-right:8px}
+  h3{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:1.4em}
+  li{margin-bottom:4px}
+  .lead{font-size:1.05rem}
+  .sub{color:var(--ink-sub);font-size:.92rem}
+
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:999px;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(10px) saturate(1.3);
+    backdrop-filter:blur(10px) saturate(1.3);
+    border:1.5px solid var(--ink);
+    color:var(--ink);font-weight:700;text-decoration:none;
+  }
+  .btn:hover{text-decoration:underline}
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+  .note-box{
+    border:1.5px dashed var(--ink-sub);border-radius:10px;
+    padding:14px 18px;background:var(--paper);font-size:.93rem;
+  }
+  table.ledger{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 10px}
+  table.ledger th,table.ledger td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  table.ledger th{background:var(--paper-alt);white-space:nowrap}
+  .price{font-size:1.15rem;font-weight:700}
+  dl.policy{display:grid;grid-template-columns:11em 1fr;gap:6px 16px;margin:0}
+  dl.policy dt{font-weight:700}
+  dl.policy dd{margin:0}
+  @media (max-width:640px){dl.policy{grid-template-columns:1fr}dl.policy dd{margin-bottom:8px}}
+  .table-wrap{overflow-x:auto}
+
+  footer.site{
+    max-width:880px;margin:0 auto;padding:0 20px 40px;
+    color:var(--ink-sub);font-size:.85rem;
+  }
+  footer.site .rule{border-top:1px solid var(--glass-line);padding-top:14px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../">takalux<small>タカラクス</small></a>
+    <nav class="main" aria-label="ページ内案内">
+      <ul>
+        <li><a href="#about">実績について</a></li>
+        <li><a href="#price">価格と点検範囲</a></li>
+        <li><a href="#confirm">申込前の確認事項</a></li>
+        <li><a href="#apply">申込フォーム</a></li>
+        <li><a href="#tokushoho">特定商取引法に基づく表記</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="card">
+    <h1>AI生成CG集の崩れ点検 ― 箇所と根拠を台帳で返します</h1>
+    <p class="lead">公開前の最後の目。崩れと規約リスクを台帳で返します。</p>
+    <p>納品物は、点検台帳です。下は形式を示すダミーサンプル（作品名・画像番号・内容はすべて架空）です。</p>
+    <div class="table-wrap">
+    <table class="ledger">
+      <tr><th>通し番号</th><th>箇所（ページ・位置）</th><th>種類</th><th>内容</th><th>根拠</th><th>深刻度</th></tr>
+      <tr><td>002</td><td>画像009／右手</td><td>形の崩れ</td><td>指が6本に見える。</td><td>指の本数を数え、付け根の位置まで確認した。</td><td>高</td></tr>
+      <tr><td>004</td><td>画像023／背景の棚</td><td>形の崩れ</td><td>瓶2本が重なって1本に融合している。</td><td>背景の反復物の輪郭と数を前後の画像と照合した。</td><td>中</td></tr>
+      <tr><td>006</td><td>画像038／全身</td><td>規約リスク</td><td>幼く見える顔つきと低身長寄りの体型に、制服風の衣装が組み合わさっている。未成年寄りに読める兆候がある。</td><td>販売先の審査実務では、未成年を想起させる外見・設定が落選の対象になり得る。年齢の断定はしない。</td><td>高</td></tr>
+    </table>
+    </div>
+    <p class="sub">台帳は、販売先の審査に対する合否の断定ではなく、作り手が直す・外す・残すを判断するための材料です。</p>
+  </section>
+
+  <section class="card" id="about">
+    <h2><span class="no">01</span>実績について（先にお伝えします）</h2>
+    <p>本サービスは開始したばかりで、販売実績はまだありません（受注0件・評価0件）。実績の代わりに、進め方と線引きを先に全部書いています。範囲に入らない場合は理由をお伝えして引きますし、当方の都合でお受けできなかった場合の扱いも下に明記しています。最初の3件は、1件ごとに確認しながら納めるため、枠を絞った限定の形にしています（2026年12月31日まで）。枠が埋まった場合は受付を止めます。</p>
+    <p>AI生成CG集の公開前に、作り手とは別の目で崩れを確認し、直す箇所を台帳で返します。点検するのは「最後の目」だけです。生成、描き直し、選別、紹介文の作成は含みません。</p>
+  </section>
+
+  <section class="card alt" id="price">
+    <h2><span class="no">02</span>価格と点検範囲</h2>
+    <h3>形の崩れのみ：100枚まで <span class="price">3,000円</span></h3>
+    <p>顔の崩れ・同一人物らしく見えない箇所、指の本数・手の形、背景と小物の崩れ、文字の化けを確認します。</p>
+    <h3>規約リスクの層つき：100枚まで <span class="price">5,000円</span></h3>
+    <p>上記に加え、成人として読めるか、未成年寄りの兆候、実在人物寄りの兆候、販売先の規約とのずれを台帳に記録します。</p>
+    <p>・100枚未満：最低2,000円。初回は100枚までの受付です（100枚を超える分は、追加単価が未確定のため受けていません）。<br>
+    価格は税込です。銀行振込の手数料はお客様のご負担です。</p>
+
+    <h3>お渡しするもの</h3>
+    <p>通し番号、箇所、種類、内容、根拠、深刻度を記した点検台帳です。これは合否を断定する審査ではなく、作り手が直す・外す・残すを判断するための材料です。販売先の審査通過は保証しません。最終判断と出品の責任は作り手にあります。</p>
+
+    <h3>お受けできないもの</h3>
+    <ul>
+      <li>申告やサンプルで、明らかに未成年寄りと分かる作品</li>
+      <li>実在の人物そのものを題材にした作品</li>
+      <li>権利関係を確認できない他者の作品</li>
+      <li>修正、生成、選別の代行</li>
+    </ul>
+    <p>依頼者は18歳以上で、対象作品の権利を持つ方に限ります。境界寄りの箇所が受付後に見つかった場合は、断定せず台帳で旗を立てます。</p>
+
+    <h3>進め方とデータの扱い</h3>
+    <p>申込フォームに、枚数、販売先、AI生成か一部利用か、キャラ表の有無をお書きください。お支払いの確認とファイルの受け取りが揃ってから3営業日を目安に台帳を納品します。同時に対応するのは1件だけです。預かった作品は本点検以外に使わず、取引終了後に削除します。再配布や学習用データへの利用もしません。</p>
+
+    <h3>お受けできなかった場合・返金と再実施について</h3>
+    <ul>
+      <li>当方の都合で点検・納品ができない場合は、再実施、または再実施ができない場合は返金で対応します。</li>
+      <li>受付条件に反することが着手前に分かった場合はお受けせず、入金済みの場合は返金します（振込手数料の扱いは個別に連絡します）。着手後に判明した場合は、その時点までの確認範囲を個別に相談します。</li>
+      <li>点検漏れを具体的にご指摘いただいた場合は、該当箇所を無償で確認し直します。ただし、販売先の審査結果そのものを保証するものではありません。</li>
+      <li>お客様のご都合でのキャンセルは、着手前であれば受けます。着手後の扱いは個別に相談します。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="confirm">
+    <h2><span class="no">03</span>申込前の確認事項</h2>
+    <ul>
+      <li>対象はAI生成CG集の点検だけです。生成・修正・選別は含まれません。</li>
+      <li>納品は合否の断定ではなく、箇所と根拠を返す材料です。販売先の審査通過は保証しません。</li>
+      <li>明らかに未成年寄りの作品、実在の人物そのものを題材にした作品は受けません。</li>
+      <li>依頼者は18歳以上で、対象作品の権利を持つ方に限ります。</li>
+      <li>預かった作品は点検以外に使わず、取引終了後に削除します。</li>
+      <li>お支払いの確認が済むまで、点検には着手しません。</li>
+    </ul>
+  </section>
+
+  <section class="card alt" id="apply">
+    <h2><span class="no">04</span>申込フォーム</h2>
+    <p>申込は下のフォームからお願いします。送信後に、受付番号つきの確認メールで、振込先と金額をご案内します。入金確認後に、ファイルの受け取り経路をご案内します。</p>
+    <div class="btn-row">
+      <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSeAkXY46O1tN6eP21hHdqBf2nJznA0lwmMmjDw-bD3F_o4Riw/viewform" target="_blank" rel="noopener">申込フォームを開く</a>
+    </div>
+    <div class="note-box" style="margin-top:14px">
+      <p style="margin:0">初回は3件まで、2026年12月31日までの受付です。お問い合わせは、メールでも受け付けています：<a href="mailto:takalux@muse.ai">takalux@muse.ai</a></p>
+    </div>
+  </section>
+
+  <section class="card" id="tokushoho">
+    <h2><span class="no">05</span>特定商取引法に基づく表記</h2>
+    <dl class="policy">
+      <dt>販売事業者</dt>
+      <dd>タカラクス（takalux）</dd>
+      <dt>運営責任者</dt>
+      <dd>販売事業者の代表者</dd>
+      <dt>所在地・電話番号</dt>
+      <dd>請求があれば遅滞なく開示します（開示請求の宛先は、下記の連絡先メールアドレスです）</dd>
+      <dt>連絡先メールアドレス</dt>
+      <dd>takalux@muse.ai</dd>
+      <dt>販売価格</dt>
+      <dd>形の崩れのみ：100枚まで3,000円（税込）／規約リスクの層つき：100枚まで5,000円（税込）／100枚未満は最低2,000円（税込）</dd>
+      <dt>商品代金以外の必要料金</dt>
+      <dd>銀行振込の手数料はお客様のご負担です。デジタルの納品に追加料金はありません。</dd>
+      <dt>支払方法・支払時期</dt>
+      <dd>銀行振込。申込後に案内する口座へお振込みください。入金の確認後に着手します。</dd>
+      <dt>引渡時期</dt>
+      <dd>入金の確認と対象ファイルの受け取りが揃ってから、3営業日を目安に点検台帳を納品します。</dd>
+      <dt>返品・キャンセル</dt>
+      <dd>デジタル役務の性質上、納品後の返品は受けません。ただし当社の作業前のキャンセルと、当社の不備による再実施・返金は受けます。</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="rule">
+    <p style="margin:0">takalux（タカラクス）｜お問い合わせ：takalux@muse.ai<br>
+    このページは版 v1.0（2026-12-01）です。<a href="../">takalux のトップページへ</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
