@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>懸賞の応募支援（試作 v0.1）</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; color: #1a1a2e; background: #f7f8fa; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .ver { color: #555; font-size: 12px; margin-bottom: 12px; }
+  .howto { background: #fff; border: 1px solid #d8dce6; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #d8dce6; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card.done { opacity: 0.55; }
+  .name { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+  .row { font-size: 13px; margin: 2px 0; }
+  .label { color: #445; font-weight: bold; }
+  .warn { color: #8a4b00; }
+  .dl { font-weight: bold; }
+  .dl.soon { color: #b00020; }
+  button, .openbtn { display: inline-block; font-size: 14px; padding: 8px 14px; border-radius: 6px; border: 1px solid #102a56; margin: 8px 8px 0 0; cursor: pointer; text-decoration: none; }
+  .openbtn { background: #102a56; color: #fff; }
+  .donebtn { background: #fff; color: #102a56; }
+  .status { font-size: 13px; font-weight: bold; margin-top: 6px; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 13px; margin-top: 6px; }
+  table { border-collapse: collapse; background: #fff; font-size: 12px; width: 100%; }
+  th, td { border: 1px solid #d8dce6; padding: 4px 6px; text-align: left; vertical-align: top; }
+  .export { background: #0066cc; color: #fff; border-color: #0066cc; }
+</style>
+</head>
+<body>
+<h1>懸賞の応募支援</h1>
+<div class="ver">試作 v0.1（2026-12-04）／候補14件</div>
+<div class="howto">
+  使い方：カードの「公式の応募画面を開く」から公式の画面へ進み、ご自身で入力して送信してください。送信が終わったら「送信済みにする」を押してください（開いてから押すまでの時間が自動で記録されます）。止まった所や迷った所があれば、各カードの「詰まりメモ」に短く書いてください。終わったら下の「台帳を書き出す（CSV）」で記録を取り出せます。このファイルは外部へ何も送信しません。
+</div>
+<div id="queue"></div>
+<h2 style="font-size:16px;">台帳</h2>
+<div id="ledger"></div>
+<button class="export" id="exportBtn">台帳を書き出す（CSV）</button>
+
+<script>
+var ITEMS = [{"id": 8, "name": "令和9年度 危険物安全週間推進標語の募集", "prize": "最優秀作1点＝消防庁長官賞・副賞20万円／優秀作1点＝副賞10万円／優良作数点＝記念品", "org": "一般財団法人 全国危険物安全協会", "deadline": "2026-12-07T17:00", "method": "Webフォーム", "cond": "購入不要。標語は何作品でも応募可（1回の送信につき1点まで）", "url": "https://www.zenkikyo.or.jp/anzen/appform/", "note": "入力内容に不備がある場合はエラー表示。自動応募の禁止に関する明示はフォームページの範囲ではなし", "pii": "氏名（ふりがな）・メールアドレス・電話番号・住所（郵便番号含む）"}, {"id": 7, "name": "まくら川柳コンテスト2027", "prize": "最優秀賞1名＝Amazonギフト券1万円分／優秀賞1名＝同5,000円分／特別賞3名＝同1,000円分", "org": "まくら株式会社", "deadline": "2026-12-11T23:59", "method": "Webフォーム", "cond": "購入不要。未発表かつ自身で創作したオリジナル作品に限る", "url": "https://www.pillow.co.jp/news/detail20261020/", "note": "複数点の応募も可能（最優秀賞・優秀賞の重複入選なし）。入選作品の著作権等は主催者に帰属", "pii": "メールアドレスは必須。その他の項目は未確認"}, {"id": 6, "name": "第13回 現場川柳", "prize": "大賞1名＝VISAギフトカード5万円分／優秀賞3名＝同2万円分／見ル野賞1名＝同1万円分／入賞10名＝同2,000円分", "org": "オプテックス・エフエー株式会社", "deadline": "2026-12-14T23:59", "method": "Webフォーム", "cond": "購入不要。おひとり様何作品でも応募可", "url": "https://www.optex-fa.jp/senryu/entry/", "note": "特記なし（公式応募ページの範囲で、自動応募の禁止・当選無効条件の記載は確認できなかった）", "pii": "未確認"}, {"id": 5, "name": "第16回 セリアde川柳2026", "prize": "グランプリ5名＝過熱水蒸気オーブンレンジ／コードレススティッククリーナー／現金5万円 の中から1つ選択。ノミネート50名＝QUOカードPay 5,000円分", "org": "株式会社セリア（セリアグループ）", "deadline": "2026-12-16T09:00", "method": "Webフォーム", "cond": "購入不要。資格は不問", "url": "https://senryu.seria-group.com/index.html", "note": "特記なし（公式トップページの範囲で、自動応募の禁止・重複応募・当選無効条件の記載は確認できなかった）", "pii": "未確認"}, {"id": 11, "name": "第4回 あなたと愛車、川柳コンテスト", "prize": "金賞1名＝10万円／銀賞3名＝1万円／銅賞100名＝CCウォーターゴールドミニボトル", "org": "株式会社プロスタッフ", "deadline": "2026-12-19T23:59", "method": "Webフォーム（Googleフォーム）", "cond": "購入不要。本人が創作した未発表の作品に限る", "url": "https://prostaff-jp.com/promo_campaign/senryu2026/", "note": "応募はお一人様1口まで。同一作品による重複応募は不可。規定点数以上の応募はすべて無効となる場合がある。必ず本人が応募すること", "pii": "未確認（入賞者へは郵送もしくはメールで通知）"}, {"id": 4, "name": "チェーンストアお買い物川柳大募集", "prize": "一般の部 大賞10名＝10万円／優秀賞40名＝2万円。小学生の部 こどもお買い物賞50名＝図書カード1万円分。別途、応募者から抽選で1,000名に商品詰め合わせ", "org": "日本チェーンストア協会", "deadline": "2026-12-20T23:59", "method": "Webフォーム", "cond": "購入不要。国内在住のアマチュア個人。ひとり何回でも応募できるが、入賞・当選はひとり1回限り", "url": "https://senryu.jcsa.gr.jp/", "note": "「生成AI等により生成した作品は応募できません」と規約に明記。入賞決定後でも規約違反が判明した場合は取り消すことがある", "pii": "未確認（応募時に登録された住所への発送とあり、住所等の登録が必要な形）"}, {"id": 10, "name": "ムアツ55周年 GoGo！ 休むために、でかけようキャンペーン（クイズに答えて応募コース）", "prize": "ハワイ旅行（3泊5日）2組4名", "org": "昭和西川株式会社", "deadline": "2026-12-25T15:00", "method": "Webフォーム", "cond": "購入不要（クイズコース）。昭和西川会員（無料）への登録とメールマガジン購読が必須。クイズへの回答はおひとり様1回まで", "url": "https://www.nishikawa-store.com/pages/muatsu55-gogo", "note": "締切から当選発表までの間にメルマガ購読を解除すると応募無効。重複応募は同一名義として1口の抽選扱い。当選賞品の譲渡は禁止", "pii": "未確認（賞品のお届けは本人の住所に限ると記載あり）"}, {"id": 9, "name": "ティファール70周年記念キャンペーン「フランスへ行こう！」（クイズ応募）", "prize": "フランス旅行ペア 2組4名（クイズ正解者の中から抽選）", "org": "株式会社グループセブ ジャパン", "deadline": "2026-12-25T23:59", "method": "Webフォーム／X", "cond": "購入不要（クイズ応募コース）。日本国内在住の18歳以上で、旅行前の指定期日までにパスポートを取得できる方。Web応募はティファール会員登録が必須", "url": "https://www.t-fal.co.jp/campaign/70th-travel/", "note": "お一人様1回のみ。「不正なアクセスによる同一人物による複数応募が確認された場合、すべての応募を無効とする場合があります」と明記。期間中に会員登録を解除すると権利が無効。当選権利の譲渡・換金・転売は禁止", "pii": "未確認（当選連絡は登録メールアドレスや電話による）"}, {"id": 3, "name": "Happy栄養コンテスト2026 〜朝ごはんから始まる新しい一日〜", "prize": "各部門1位＝5万円＋5kg米袋／2位＝3万円＋2kg米袋／3位＝1万円＋2kg米袋 ほか。「朝ごはん」の写真1点と200文字以内の作文の募集", "org": "一般社団法人 全国栄養士養成施設協会", "deadline": "2026-12-31T23:59", "method": "Webフォーム", "cond": "購入不要。1人につき1応募まで。写真はJPEG形式・10MB以内・横向き", "url": "https://www.eiyo.or.jp/contest/", "note": "「生成AIで作成した作品は対象外」と明記。1人1応募の制限あり", "pii": "未確認（当選者への連絡は電話もしくはメール）"}, {"id": 12, "name": "AMUFUN×Relo Hotels＆Resorts コラボキャンペーン（会員登録キャンペーン）", "prize": "リロホテルズ＆リゾーツ 夕朝食付きペア宿泊券＝10組20名／豆しば三兄弟フェイスタオル＝20名", "org": "株式会社リロバケーションズ（リロホテルズ＆リゾーツ）", "deadline": "2026-12-31T23:59", "method": "Webフォーム", "cond": "購入不要。無料会員登録とメールマガジン購読が必要（既存会員も応募可）。18歳以上で日本国内在住の方", "url": "https://relohotels.com/amufun_lp/#campaign", "note": "特記なし（公式LPの範囲で、自動応募の禁止・重複応募・当選無効条件の記載は確認できなかった）", "pii": "未確認"}, {"id": 14, "name": "トレビーノ40周年記念「動画を見て応募！」純金プレートプレゼントキャンペーン（第4期）", "prize": "トレビーノ40周年ロゴ入り純金プレート（10g）＝各期間1名（全4期間で合計4名）。本候補は第4期分", "org": "東レ株式会社", "deadline": "2026-12-31T23:59", "method": "LINE", "cond": "購入不要（動画視聴＋アンケートコース）。動画を視聴しアンケートに回答", "url": "https://get-cp.jp/tVcp5", "note": "各応募期間につき1ID1回まで。当選の権利は全期間にわたり1ID1回まで。キャンペーンアカウントをブロックまたは削除すると当選権利は無効", "pii": "未確認（当選後に賞品の送付先を登録する形）"}, {"id": 13, "name": "カンポフルスコアをためてGET 会員限定「選べるギフトプレゼント」キャンペーン", "prize": "デジタルポイント 850名／クラシエ商品セット 10名／ドクターエア リフトライザー 5名。サイト内でためたスコア数が口数になる抽選", "org": "クラシエ薬品株式会社", "deadline": "2027-01-02T09:29", "method": "Web（会員サイト内応募）", "cond": "購入不要。カンポフルライフ会員登録（無料）が必須。実際の応募はログイン後のマイページから", "url": "https://www.kracie.co.jp/kampo/kampofullife/membership_info", "note": "「BOTツール、その他の技術的手段を利用してカンポフルスコアを不正にためる行為」があったと当社が判断した場合は無効、と規約に明記。1人で複数のIDを取得した場合も無効。同時期の他キャンペーンと重複当選できない場合あり", "pii": "会員登録情報が前提（当選通知は登録Eメールアドレス宛て、賞品は登録住所へ発送）"}, {"id": 2, "name": "第3回「牛乳って、いいな。」動画コンテスト", "prize": "最優秀賞＝10万円／優秀賞＝5万円／審査員特別賞＝2万円／佳作＝1万円 ほか（佳作以上には副賞としてMILKJAPANグッズ）。30秒〜3分程度の動画作品の募集", "org": "関東生乳販売農業協同組合連合会（協力：株式会社明治、森永乳業株式会社、雪印メグミルク株式会社）", "deadline": "2027-01-10T23:59", "method": "Webフォーム", "cond": "購入不要。日本在住かつ日本語でコミュニケーションが取れる方。作品中で使う音楽・画像・映像は権利処理済みであることが前提", "url": "https://gyunyu-iina-movie.com/", "note": "肖像権・プライバシー権の侵害、既出の動画やアイデアと同一・酷似、公序良俗に反する内容は審査対象外。入賞後でも違反・不正が判明した場合は賞が無効となり、賞金の返還を求められる場合がある", "pii": "未確認（企業賞の受賞者は、副賞発送のため氏名・住所・電話番号・メールアドレスを協力企業へ提供する場合がある旨の記載あり）"}, {"id": 1, "name": "クッキングソルト50周年記念クイズ", "prize": "Aコース＝ビッグサイズクッション 10名／Bコース＝QUOカード（5,000円分）50名。正解者の中から抽選で合計60名", "org": "公益財団法人 塩事業センター", "deadline": "2027-01-13T23:59", "method": "Webフォーム", "cond": "購入不要。クイズの答えを選択肢から選んで応募", "url": "https://www.prkcps.com/cookingsalt50th/", "note": "「当選は1人どちらか1回まで」と明記。自動応募の禁止に関する記載は公式ページの範囲では特記なし", "pii": "未確認"}];
+var state = {}; // id -> {status, seconds, sentAt, memo, startedAt}
+
+function esc(s){ var d=document.createElement('div'); d.textContent = (s==null?'':String(s)); return d.innerHTML; }
+function daysLeft(iso){ var now=new Date(); var dl=new Date(iso); var ms=dl-now; return Math.ceil(ms/86400000); }
+function dlText(iso){ var d=new Date(iso); var s=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); var left=daysLeft(iso); var mark = left<=3 ? '（あと'+left+'日・近い）' : '（あと'+left+'日）'; return s+mark; }
+
+function render(){
+  var q=document.getElementById('queue'); q.innerHTML='';
+  ITEMS.forEach(function(it){
+    var st=state[it.id]||{status:'送信待ち'};
+    var card=document.createElement('div'); card.className='card'+(st.status==='送信済み'?' done':'');
+    var left=daysLeft(it.deadline);
+    var html='';
+    html+='<div class="name">'+esc(it.name)+'</div>';
+    html+='<div class="row"><span class="label">賞品：</span>'+esc(it.prize)+'</div>';
+    html+='<div class="row"><span class="label">主催者：</span>'+esc(it.org)+'</div>';
+    html+='<div class="row"><span class="label">締切：</span><span class="dl'+(left<=3?' soon':'')+'">'+esc(dlText(it.deadline))+'</span></div>';
+    html+='<div class="row"><span class="label">応募方法：</span>'+esc(it.method)+'</div>';
+    html+='<div class="row"><span class="label">応募条件：</span>'+esc(it.cond)+'</div>';
+    html+='<div class="row warn"><span class="label">注意点：</span>'+esc(it.note)+'</div>';
+    html+='<div class="row"><span class="label">要る情報：</span>'+esc(it.pii)+'</div>';
+    card.innerHTML=html;
+    var a=document.createElement('a'); a.className='openbtn'; a.href=it.url; a.target='_blank'; a.rel='noopener'; a.textContent='公式の応募画面を開く';
+    a.addEventListener('click', function(){ var s=state[it.id]||{status:'送信待ち'}; if(!s.startedAt){ s.startedAt=Date.now(); } state[it.id]=s; });
+    card.appendChild(a);
+    var b=document.createElement('button'); b.className='donebtn'; b.textContent = st.status==='送信済み' ? '送信済み（取り消す）' : '送信済みにする';
+    b.addEventListener('click', function(){ toggleDone(it.id); });
+    card.appendChild(b);
+    var status=document.createElement('div'); status.className='status';
+    if(st.status==='送信済み'){ status.textContent='状態：送信済み（'+esc(st.sentAt||'')+'、所要 '+esc(st.seconds!=null? st.seconds+'秒':'未計測')+'）'; }
+    else { status.textContent='状態：送信待ち'; }
+    card.appendChild(status);
+    var ta=document.createElement('textarea'); ta.rows=2; ta.placeholder='詰まりメモ（止まった所・迷った所）'; ta.value=st.memo||'';
+    ta.addEventListener('change', function(){ var s=state[it.id]||{status:'送信待ち'}; s.memo=ta.value; state[it.id]=s; renderLedger(); });
+    card.appendChild(ta);
+    q.appendChild(card);
+  });
+  renderLedger();
+}
+
+function toggleDone(id){
+  var s=state[id]||{status:'送信待ち'};
+  if(s.status==='送信済み'){ s.status='送信待ち'; s.seconds=null; s.sentAt=null; }
+  else {
+    s.status='送信済み';
+    var now=new Date();
+    s.sentAt=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    s.seconds = s.startedAt ? Math.round((Date.now()-s.startedAt)/1000) : null;
+  }
+  state[id]=s; render();
+}
+
+function renderLedger(){
+  var el=document.getElementById('ledger');
+  var html='<table><tr><th>懸賞</th><th>主催者</th><th>締切</th><th>状態</th><th>送信日時</th><th>所要（秒）</th><th>詰まりメモ</th></tr>';
+  ITEMS.forEach(function(it){
+    var st=state[it.id]||{status:'送信待ち'};
+    html+='<tr><td>'+esc(it.name)+'</td><td>'+esc(it.org)+'</td><td>'+esc(dlText(it.deadline))+'</td><td>'+esc(st.status)+'</td><td>'+esc(st.sentAt||'')+'</td><td>'+esc(st.seconds!=null?st.seconds:'')+'</td><td>'+esc(st.memo||'')+'</td></tr>';
+  });
+  html+='</table>';
+  el.innerHTML=html;
+}
+
+document.getElementById('exportBtn').addEventListener('click', function(){
+  var lines=['懸賞,主催者,締切,応募方法,状態,送信日時,所要秒,詰まりメモ'];
+  function q(v){ v=(v==null?'':String(v)); return '"'+v.replace(/"/g,'""')+'"'; }
+  ITEMS.forEach(function(it){
+    var st=state[it.id]||{status:'送信待ち'};
+    lines.push([q(it.name),q(it.org),q(it.deadline),q(it.method),q(st.status),q(st.sentAt||''),q(st.seconds!=null?st.seconds:''),q(st.memo||'')].join(','));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\n')], {type:'text/csv'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sweepstakes-ledger.csv'; a.click();
+});
+
+render();
+</script>
+</body>
+</html>
