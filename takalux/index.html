@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>takalux（タカラクス）｜AI運用の型・検品・診断と、サイト移行の道具</title>
-<meta name="description" content="takalux の公式ページ。AI運用の型（テンプレート）、検品・診断のサービス、サイト移行の道具とサービスを、ココナラと BOOTH で販売しています。新しい商品・新しい版の案内を受け取る登録の入口です。">
+<title>takalux（タカラクス）｜販売中の商品・見本・特定商取引法に基づく表記</title>
+<meta name="description" content="takalux（タカラクス）の公式ページ。誰が・何を・いくらで売っているか、見本レポート、特定商取引法に基づく表記を1ページにまとめています。販売はココナラ・BOOTH・自前店舗の3か所です。">
+<script>
+  /* 設定：連絡先メールアドレスはここ1か所だけを差し替える（ページ内の表示とリンクはこの値で揃う） */
+  window.TAKALUX = { contactEmail: "takalux@muse.ai" };
+</script>
 <style>
   :root{
     --ink:#1a2332;
@@ -75,18 +79,18 @@
   .lead{font-size:1.05rem}
   .sub{color:var(--ink-sub);font-size:.92rem}
 
-  .items{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-  @media (max-width:640px){.items{grid-template-columns:1fr}}
-  .item{
-    border:1px solid var(--line);border-radius:10px;
-    padding:16px 18px;background:var(--paper);
-  }
-  .item .tag{
-    display:inline-block;font-size:.75rem;font-weight:700;
-    border:1.5px solid var(--ink);border-radius:4px;padding:1px 8px;margin-bottom:8px;
-  }
-  .item h3{margin:0 0 6px;font-size:1rem}
-  .item p{margin:0;font-size:.93rem;color:var(--ink-sub)}
+  .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+  @media (max-width:640px){.facts{grid-template-columns:1fr}}
+  .fact{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--paper)}
+  .fact .k{font-size:.78rem;font-weight:700;color:var(--ink-sub);margin-bottom:2px}
+  .fact .v{font-size:1.05rem;font-weight:700}
+
+  table.goods{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.goods th,table.goods td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.goods th{font-size:.8rem;color:var(--ink-sub);border-bottom:2px solid var(--ink)}
+  table.goods td.price{white-space:nowrap;text-align:right;font-weight:700}
+  table.goods td.link{white-space:nowrap}
+  @media (max-width:640px){table.goods{font-size:.88rem}table.goods th,table.goods td{padding:8px 6px}}
 
   .btn{
     display:inline-block;padding:12px 22px;border-radius:999px;
@@ -104,7 +108,7 @@
     border:1.5px dashed var(--ink-sub);border-radius:10px;
     padding:14px 18px;background:var(--paper);font-size:.93rem;
   }
-  dl.policy{display:grid;grid-template-columns:9.5em 1fr;gap:6px 16px;margin:0}
+  dl.policy{display:grid;grid-template-columns:11em 1fr;gap:6px 16px;margin:0}
   dl.policy dt{font-weight:700}
   dl.policy dd{margin:0}
   @media (max-width:640px){dl.policy{grid-template-columns:1fr}dl.policy dd{margin-bottom:8px}}
@@ -124,9 +128,10 @@
     <nav class="main" aria-label="ページ内案内">
       <ul>
         <li><a href="#items">商品とサービス</a></li>
+        <li><a href="#sample">見本</a></li>
         <li><a href="#shops">販売の場所</a></li>
+        <li><a href="#tokushoho">特定商取引法に基づく表記</a></li>
         <li><a href="#subscribe">更新案内の登録</a></li>
-        <li><a href="#privacy">個人情報の扱い</a></li>
       </ul>
     </nav>
   </div>
@@ -135,49 +140,108 @@
 <main id="top">
 
   <section class="card">
-    <h1>AI運用の「型」と検品・診断、<br>サイト移行の道具とサービスを売っています。</h1>
-    <p class="lead">takalux は、AIを仕事に使うための進め方の型（テンプレートと様式）、作った物を第三者の目で点検する検品・診断、そして古いサイトを新しい環境へ移すための道具とサービスを扱う屋号です。</p>
-    <p>販売はココナラと BOOTH の2か所で行っています。このページは、その2か所の外にある入口です。新しい商品や新しい版が出たときの案内を、ここから登録した方へメールで届けます。</p>
+    <h1>takalux（タカラクス）が、何を・いくらで売っているか。</h1>
+    <p class="lead">takalux は、AIを仕事に使うための進め方の型、作った物を第三者の目で点検する検品・診断、古いサイトを新しい環境へ移す道具とサービスを扱う屋号です。このページは、販売中の商品と価格、見本、販売事業者の情報を1ページにまとめた確認用のページです。販売と決済はこのページでは行いません。</p>
+    <div class="facts">
+      <div class="fact"><div class="k">販売中の商品・サービス</div><div class="v">25件</div></div>
+      <div class="fact"><div class="k">価格の範囲（税込）</div><div class="v">980円〜50,000円</div></div>
+      <div class="fact"><div class="k">販売の場所</div><div class="v">ココナラ・BOOTH・自前店舗</div></div>
+    </div>
+    <p style="margin-top:14px">販売実績はまだありません（各販売ページに表示される実績も0件です）。実績の代わりに、納品物の見本と、商品ごとの価格・販売ページへのリンクをこのページに全部置いています。</p>
   </section>
 
   <section class="card" id="items">
-    <h2><span class="no">01</span>商品とサービス</h2>
-    <div class="items">
-      <div class="item">
-        <span class="tag">型・テンプレート</span>
-        <h3>AI運用の型（キット）</h3>
-        <p>AIに任せる範囲の決め方、材料の台帳の付け方、数字の数え方の定義など、運用の進め方を様式と手順書にしたダウンロード商品です。版が上がったら、同じ商品のファイル差し替えで新しい版を届けます。</p>
-      </div>
-      <div class="item">
-        <span class="tag">検品・診断</span>
-        <h3>検品と単発の診断</h3>
-        <p>AIエージェントの実行ログの月次検品、契約中AIツールの棚卸し、AI利用料の無駄の洗い出し、チャットボットの抜き打ち検査、企画書への反対側からの審査（潰れる理由の先出し）など、点検して結果を返すサービスです。</p>
-      </div>
-      <div class="item">
-        <span class="tag">サイト移行</span>
-        <h3>サイト移行の道具と代行</h3>
-        <p>PHP／WordPress の版上げ移行を自分で進めるための手順パッケージ（点検ツールつき）と、移行そのものの代行、対象の脆弱性への該当判定などです。</p>
-      </div>
-      <div class="item">
-        <span class="tag">引き継ぎ</span>
-        <h3>退職者の引き継ぎ整備</h3>
-        <p>退職する人の業務を、業務一覧・手順書・役割分担表・年間カレンダーに整え、後任が実際に回せるかの実演確認まで含めて束にするサービスです。</p>
-      </div>
-    </div>
+    <h2><span class="no">01</span>商品とサービス（販売中の一覧）</h2>
+    <p class="sub">価格はすべて税込です。内容の詳細と購入は、各商品の販売ページで確認してください。一覧は2026年12月5日に各販売ページで確認したものです。</p>
+
+    <h3>ココナラ（サービス）</h3>
+    <table class="goods">
+      <tr><th>サービス名</th><th style="text-align:right">価格</th><th></th></tr>
+      <tr><td>生成AI、何から始める？最初の一手を判定します</td><td class="price">10,000円</td><td class="link"><a href="https://coconala.com/services/4538056">販売ページ</a></td></tr>
+      <tr><td>カスタムGPTの移行、12月11日までに対応します</td><td class="price">30,000円</td><td class="link"><a href="https://coconala.com/services/4539217">販売ページ</a></td></tr>
+      <tr><td>nginx の脆弱性、対象かどうかを判定します</td><td class="price">3,000円</td><td class="link"><a href="https://coconala.com/services/4539299">販売ページ</a></td></tr>
+      <tr><td>AIエージェントの実行ログ、毎月検品します</td><td class="price">10,000円</td><td class="link"><a href="https://coconala.com/services/4539376">販売ページ</a></td></tr>
+      <tr><td>自社と競合の特価を毎週監視し、週報でお届けします</td><td class="price">15,000円</td><td class="link"><a href="https://coconala.com/services/4547068">販売ページ</a></td></tr>
+      <tr><td>生成AIの社内ルールを7点セットで整えます</td><td class="price">30,000円</td><td class="link"><a href="https://coconala.com/services/4512096">販売ページ</a></td></tr>
+      <tr><td>PHP版上げと診断、WordPressで代行します</td><td class="price">50,000円</td><td class="link"><a href="https://coconala.com/services/4513154">販売ページ</a></td></tr>
+      <tr><td>終了するサービスのデータ、移行先へ収めます</td><td class="price">50,000円</td><td class="link"><a href="https://coconala.com/services/4539470">販売ページ</a></td></tr>
+      <tr><td>企画書、出す前に『潰れる理由』を全部出します</td><td class="price">10,000円</td><td class="link"><a href="https://coconala.com/services/4539314">販売ページ</a></td></tr>
+      <tr><td>結婚式の余興・プロフィールムービーを制作します</td><td class="price">20,000円</td><td class="link"><a href="https://coconala.com/services/4548428">販売ページ</a></td></tr>
+      <tr><td>AIの記憶と設定、新しいAIへ引っ越しします</td><td class="price">30,000円</td><td class="link"><a href="https://coconala.com/services/4539338">販売ページ</a></td></tr>
+      <tr><td>勤務先の等級定義と実態を照合し対照表を作成します</td><td class="price">30,000円</td><td class="link"><a href="https://coconala.com/services/4547036">販売ページ</a></td></tr>
+      <tr><td>ふるさと納税の自己計算ツールと点検表をお渡しします</td><td class="price">10,000円</td><td class="link"><a href="https://coconala.com/services/4547084">販売ページ</a></td></tr>
+      <tr><td>円満退職の退職届・引き継ぎ文書を作成します</td><td class="price">3,000円</td><td class="link"><a href="https://coconala.com/services/4548137">販売ページ</a></td></tr>
+      <tr><td>婚活のプロフィール文と写真選定をします</td><td class="price">5,000円</td><td class="link"><a href="https://coconala.com/services/4548193">販売ページ</a></td></tr>
+      <tr><td>動画ナレーションをAI音声で作成します</td><td class="price">5,000円</td><td class="link"><a href="https://coconala.com/services/4548326">販売ページ</a></td></tr>
+      <tr><td>配信の切り抜きショートを作成します</td><td class="price">3,000円</td><td class="link"><a href="https://coconala.com/services/4548354">販売ページ</a></td></tr>
+      <tr><td>ペットの似顔絵と印刷用版下を作成します</td><td class="price">5,000円</td><td class="link"><a href="https://coconala.com/services/4548394">販売ページ</a></td></tr>
+      <tr><td>2027年の年運レポートを星座と暦で作成します</td><td class="price">3,000円</td><td class="link"><a href="https://coconala.com/services/4548158">販売ページ</a></td></tr>
+      <tr><td>遺影・記念写真の修復と色付けをします</td><td class="price">3,000円</td><td class="link"><a href="https://coconala.com/services/4548454">販売ページ</a></td></tr>
+    </table>
+
+    <h3>BOOTH（ダウンロード商品）</h3>
+    <table class="goods">
+      <tr><th>商品名</th><th style="text-align:right">価格</th><th></th></tr>
+      <tr><td>内製ツール開発規程テンプレート ― ブラウザ完結型の小さな道具の「作る決まり」</td><td class="price">3,980円</td><td class="link"><a href="https://takalux.booth.pm/items/9217526">販売ページ</a></td></tr>
+      <tr><td>Pixel Forge ― 透過画像の JPEG 化と画像の一括変換の小さな道具（ブラウザで完結）</td><td class="price">1,480円</td><td class="link"><a href="https://takalux.booth.pm/items/9217417">販売ページ</a></td></tr>
+      <tr><td>MD Forge｜Markdownをその場でHTMLに変換する、単一ファイルの変換ツール（オフライン対応）</td><td class="price">1,000円</td><td class="link"><a href="https://takalux.booth.pm/items/9187049">販売ページ</a></td></tr>
+      <tr><td>戦記小説『二度目の朝』｜鷹司良光</td><td class="price">980円</td><td class="link"><a href="https://takalux.booth.pm/items/9168426">販売ページ</a></td></tr>
+    </table>
+
+    <h3>自前店舗（このサイト内）</h3>
+    <table class="goods">
+      <tr><th>サービス名</th><th style="text-align:right">価格</th><th></th></tr>
+      <tr><td>AI生成CG集の崩れ点検 ― 箇所と根拠を台帳で返します（検品・診断）</td><td class="price">3,000円〜</td><td class="link"><a href="qc/">販売ページ</a></td></tr>
+    </table>
+    <p class="sub">形の崩れのみ100枚まで3,000円／規約リスクの層つき100枚まで5,000円／100枚未満は最低2,000円（いずれも税込）。詳細と申込は販売ページにあります。</p>
   </section>
 
-  <section class="card alt" id="shops">
-    <h2><span class="no">02</span>販売の場所</h2>
+  <section class="card alt" id="sample">
+    <h2><span class="no">02</span>見本</h2>
+    <p>診断サービスの納品物の見本です。自社のAI環境を対象に実施した診断の報告書から、固有名と値を除いて再構成した本物です（所見7件、深刻度の内訳と一覧表、図つき、A4・3ページのPDF）。</p>
+    <div class="btn-row">
+      <a class="btn solid" href="sample/report-126.pdf">見本レポート（PDF）を開く</a>
+    </div>
+    <p class="sub" style="margin-top:12px">点検台帳の形式（通し番号／箇所／種類／内容／根拠／深刻度）は、自前店舗の販売ページに記載しています。</p>
+  </section>
+
+  <section class="card" id="shops">
+    <h2><span class="no">03</span>販売の場所</h2>
     <p>購入は各販売ページからお願いします。このページ自体では販売と決済を行いません。</p>
     <div class="btn-row">
       <a class="btn solid" href="https://coconala.com/users/4425582">ココナラの出品者ページへ</a>
       <a class="btn" href="https://takalux.booth.pm/">BOOTH のショップへ</a>
+      <a class="btn" href="qc/">自前店舗（CG集の崩れ点検）へ</a>
     </div>
-    <p class="sub" style="margin-top:12px">ココナラではサービス（検品・診断・代行）を、BOOTH ではダウンロード商品（型のキット、手順パッケージ、小さな道具）を中心に置いています。</p>
+    <p class="sub" style="margin-top:12px">ココナラではサービス（検品・診断・代行など20件）を、BOOTH（ショップ名：アイリスワークス文庫）ではダウンロード商品を、自前店舗ではCG集の崩れ点検を置いています。</p>
+  </section>
+
+  <section class="card alt" id="tokushoho">
+    <h2><span class="no">04</span>特定商取引法に基づく表記</h2>
+    <dl class="policy">
+      <dt>販売事業者</dt>
+      <dd>タカラクス（takalux）</dd>
+      <dt>運営責任者</dt>
+      <dd>販売事業者の代表者</dd>
+      <dt>所在地・電話番号</dt>
+      <dd>請求があれば遅滞なく開示します（開示請求の宛先は、下記の連絡先メールアドレスです）</dd>
+      <dt>連絡先メールアドレス</dt>
+      <dd><a data-contact href="mailto:takalux@muse.ai">takalux@muse.ai</a></dd>
+      <dt>販売価格</dt>
+      <dd>各商品ページに表示する価格（税込）</dd>
+      <dt>商品代金以外の必要料金</dt>
+      <dd>販売場所の決済手数料は買い手のご負担はありません。デジタルの納品に追加料金はありません。</dd>
+      <dt>支払方法・支払時期</dt>
+      <dd>各販売場所の決済の仕組みによります（購入時に支払い）。自前店舗は銀行振込で、詳細は自前店舗のページに表示します。</dd>
+      <dt>引渡時期</dt>
+      <dd>決済完了後に即時（ダウンロード）。サービスの提供開始は、受注確定の連絡によります。</dd>
+      <dt>返品・キャンセル</dt>
+      <dd>デジタル商品の性質上、納品後の返品は受けません。ただし当社の作業前のキャンセルと、当社の不備による再納品は受けます。</dd>
+    </dl>
   </section>
 
   <section class="card" id="subscribe">
-    <h2><span class="no">03</span>更新案内の登録</h2>
+    <h2><span class="no">05</span>更新案内の登録</h2>
     <p>メールアドレスを登録していただくと、次のような案内を送ります。</p>
     <ul>
       <li>新しい商品・サービスの出品のお知らせ</li>
@@ -185,25 +249,16 @@
       <li>期間の決まった出品の、受付終了が近づいた時のお知らせ</li>
     </ul>
     <p>頻度の目安は、出す物がある時だけ、多くても月1回程度です。売り込みの連投はしません。登録は無料で、費用はかかりません。</p>
-    <!--
-      登録フォームのリンク置き場（差し替え手順）:
-      Google フォームを作成したら、下の a 要素の href="#form-url-placeholder" を
-      フォームの公開 URL に差し替え、直下の .note-box（準備中の案内）を削除する。
-      差し替えが済むまで、ボタンはリンク先を持たない表示にしておく。
-    -->
     <div class="btn-row">
       <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSf7c4F24oU8pqza1naHrUaGD-hGgp9DzsGjqhV_8OsVLPrQIw/viewform" target="_blank" rel="noopener">更新案内の登録フォーム</a>
     </div>
-    <div class="note-box" style="margin-top:14px">
-      <p style="margin:0">登録は上のフォームから行えます。お問い合わせは、下記のメールアドレスでも受け付けています。</p>
-    </div>
     <h3>配信の停止と登録の削除</h3>
     <p>案内が不要になったら、案内メールへの返信、または下記のメールアドレス宛ての連絡で、いつでも配信の停止と登録の削除ができます。求めがあれば、登録の記録ごと削除します。</p>
-    <p>お問い合わせの受け口：<a href="mailto:takalux@muse.ai">takalux@muse.ai</a></p>
+    <p>お問い合わせの受け口：<a data-contact href="mailto:takalux@muse.ai">takalux@muse.ai</a></p>
   </section>
 
   <section class="card alt" id="privacy">
-    <h2><span class="no">04</span>個人情報の扱い</h2>
+    <h2><span class="no">06</span>個人情報の扱い</h2>
     <dl class="policy">
       <dt>取得する項目</dt>
       <dd>メールアドレスのみです（任意で「興味のある領域」の選択1項目まで）。氏名・住所・電話番号は取得しません。</dd>
@@ -212,7 +267,7 @@
       <dt>同意の取り方</dt>
       <dd>登録フォームで目的を示し、同意のチェックをいただいた方だけを登録します。フォームを送信した時点で登録となります。</dd>
       <dt>停止と削除</dt>
-      <dd>配信の停止・登録の削除の求めには即時に対応し、削除の場合は記録ごと消します。求めの宛先は案内メールへの返信、または takalux@muse.ai です。</dd>
+      <dd>配信の停止・登録の削除の求めには即時に対応し、削除の場合は記録ごと消します。求めの宛先は案内メールへの返信、または <span data-contact>takalux@muse.ai</span> です。</dd>
       <dt>保管の仕方</dt>
       <dd>登録の記録は1か所にまとめ、複製は作りません。販売ページ（ココナラ／BOOTH）で取引を通じて知り得た情報を、この案内のために持ち出すことはしません。</dd>
     </dl>
@@ -222,10 +277,22 @@
 
 <footer class="site">
   <div class="rule">
-    <p style="margin:0">takalux（タカラクス）｜お問い合わせ：takalux@muse.ai<br>
-    このページは版 v1.0（）です。</p>
+    <p style="margin:0">takalux（タカラクス）｜お問い合わせ：<a data-contact href="mailto:takalux@muse.ai">takalux@muse.ai</a><br>
+    このページは版 v1.1（2026-12-05）です。</p>
   </div>
 </footer>
+
+<script>
+  /* 連絡先メールアドレスを設定の1か所（head の TAKALUX）から全箇所へ反映する */
+  (function(){
+    var email = (window.TAKALUX && window.TAKALUX.contactEmail) || "";
+    if(!email) return;
+    document.querySelectorAll("[data-contact]").forEach(function(el){
+      el.textContent = email;
+      if(el.tagName === "A"){ el.setAttribute("href", "mailto:" + email); }
+    });
+  })();
+</script>
 
 </body>
 </html>
